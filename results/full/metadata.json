@@ -1,0 +1,22 @@
+{
+  "dataset_sha256": "1b816879acde4fbaf1ef5a050088b754636c82bee7d5cdf27ee9273130d6aa9b",
+  "split_seed": 42,
+  "quick": false,
+  "synthetic": false,
+  "train_size": 239997,
+  "val_size": 79999,
+  "batch_size": 1024,
+  "device": "cuda",
+  "hardware": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "sklearn": "1.6.1",
+  "cpu_threads": 2,
+  "python": "3.13.18",
+  "source_sha256": {
+    "extended_experiments.py": "228030d0dd57458aa44410685bfa6c09b458d39b38231f810bcdcb953bbc1634",
+    "iot_ids.py": "ac2defe03f35e37f912d20521f3d0861a9e768bfbbaf5c655c3adaf4ff5397d1"
+  }
+}

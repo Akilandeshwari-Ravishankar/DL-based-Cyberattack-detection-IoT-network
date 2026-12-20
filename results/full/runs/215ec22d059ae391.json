@@ -1,0 +1,881 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6841283709458642,
+      "val_loss": 0.4740652252168816,
+      "train_macro_f1": 0.5854901029776244,
+      "val_macro_f1": 0.5845784037469638,
+      "update_seconds": 1.8887607789999947
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3758650521573923,
+      "val_loss": 0.43828590728479344,
+      "train_macro_f1": 0.6210983670493504,
+      "val_macro_f1": 0.6203071313656523,
+      "update_seconds": 1.6940551840000353
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3572195293065428,
+      "val_loss": 0.4687854800963828,
+      "train_macro_f1": 0.6439782411969853,
+      "val_macro_f1": 0.6450702802488477,
+      "update_seconds": 2.4476995319998878
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3499836758036604,
+      "val_loss": 0.4874067855104211,
+      "train_macro_f1": 0.6533056710249815,
+      "val_macro_f1": 0.6510521337322357,
+      "update_seconds": 1.6374000549999437
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3455211496390105,
+      "val_loss": 0.3794633021941669,
+      "train_macro_f1": 0.6528221787535067,
+      "val_macro_f1": 0.6513897766111068,
+      "update_seconds": 1.6541926659999717
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3424323596543297,
+      "val_loss": 0.397669109817633,
+      "train_macro_f1": 0.658063452744329,
+      "val_macro_f1": 0.6557622793733864,
+      "update_seconds": 2.371875239000019
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3390951919660818,
+      "val_loss": 0.39432828305533507,
+      "train_macro_f1": 0.6599105257709608,
+      "val_macro_f1": 0.6558132163549758,
+      "update_seconds": 1.653986102999852
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.33728554679848677,
+      "val_loss": 0.43336579981754014,
+      "train_macro_f1": 0.6644707034787963,
+      "val_macro_f1": 0.6606836205112212,
+      "update_seconds": 1.8643216610000763
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.33482417964581446,
+      "val_loss": 0.42584108123466485,
+      "train_macro_f1": 0.6678796410237168,
+      "val_macro_f1": 0.6620950053234214,
+      "update_seconds": 2.6006427310001072
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.3336409294581214,
+      "val_loss": 0.35928791865670495,
+      "train_macro_f1": 0.6729678014413387,
+      "val_macro_f1": 0.6693300037906438,
+      "update_seconds": 1.8868527520000953
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.33185387752268486,
+      "val_loss": 0.39578312189126397,
+      "train_macro_f1": 0.6743666130588414,
+      "val_macro_f1": 0.6695650982310641,
+      "update_seconds": 1.8697665290001169
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.3306363629666559,
+      "val_loss": 0.40504486863818084,
+      "train_macro_f1": 0.6793059570547695,
+      "val_macro_f1": 0.6746834240654735,
+      "update_seconds": 2.592228895999824
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.3289667511197977,
+      "val_loss": 0.33294112783947366,
+      "train_macro_f1": 0.6834991015728911,
+      "val_macro_f1": 0.6812468525864295,
+      "update_seconds": 1.892426271999966
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.3273843276143666,
+      "val_loss": 0.3348013310624274,
+      "train_macro_f1": 0.6838014871723119,
+      "val_macro_f1": 0.6815625404812026,
+      "update_seconds": 1.868304045999821
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.32658418549703233,
+      "val_loss": 0.38686183104738714,
+      "train_macro_f1": 0.6840154540481849,
+      "val_macro_f1": 0.6806106351040697,
+      "update_seconds": 2.8301331179998215
+    }
+  ],
+  "gradients": [],
+  "prediction_counts": [
+    {
+      "epoch": 1,
+      "target": "BENIGN",
+      "predicted_count": 7037,
+      "predicted_fraction": 0.08796359954499432
+    },
+    {
+      "epoch": 1,
+      "target": "DDoS",
+      "predicted_count": 54976,
+      "predicted_fraction": 0.6872085901073763
+    },
+    {
+      "epoch": 1,
+      "target": "DoS",
+      "predicted_count": 6235,
+      "predicted_fraction": 0.07793847423092788
+    },
+    {
+      "epoch": 1,
+      "target": "Reconnaissance",
+      "predicted_count": 1238,
+      "predicted_fraction": 0.015475193439918
+    },
+    {
+      "epoch": 1,
+      "target": "Web-based",
+      "predicted_count": 727,
+      "predicted_fraction": 0.009087613595169939
+    },
+    {
+      "epoch": 1,
+      "target": "Brute Force",
+      "predicted_count": 575,
+      "predicted_fraction": 0.007187589844873061
+    },
+    {
+      "epoch": 1,
+      "target": "Spoofing",
+      "predicted_count": 1611,
+      "predicted_fraction": 0.020137751721896524
+    },
+    {
+      "epoch": 1,
+      "target": "Mirai",
+      "predicted_count": 7600,
+      "predicted_fraction": 0.09500118751484393
+    },
+    {
+      "epoch": 2,
+      "target": "BENIGN",
+      "predicted_count": 5095,
+      "predicted_fraction": 0.0636882961037013
+    },
+    {
+      "epoch": 2,
+      "target": "DDoS",
+      "predicted_count": 54231,
+      "predicted_fraction": 0.6778959736996713
+    },
+    {
+      "epoch": 2,
+      "target": "DoS",
+      "predicted_count": 6925,
+      "predicted_fraction": 0.08656358204477556
+    },
+    {
+      "epoch": 2,
+      "target": "Reconnaissance",
+      "predicted_count": 1632,
+      "predicted_fraction": 0.02040025500318754
+    },
+    {
+      "epoch": 2,
+      "target": "Web-based",
+      "predicted_count": 948,
+      "predicted_fraction": 0.011850148126851586
+    },
+    {
+      "epoch": 2,
+      "target": "Brute Force",
+      "predicted_count": 756,
+      "predicted_fraction": 0.009450118126476581
+    },
+    {
+      "epoch": 2,
+      "target": "Spoofing",
+      "predicted_count": 2746,
+      "predicted_fraction": 0.03432542906786335
+    },
+    {
+      "epoch": 2,
+      "target": "Mirai",
+      "predicted_count": 7666,
+      "predicted_fraction": 0.09582619782747284
+    },
+    {
+      "epoch": 3,
+      "target": "BENIGN",
+      "predicted_count": 5572,
+      "predicted_fraction": 0.06965087063588295
+    },
+    {
+      "epoch": 3,
+      "target": "DDoS",
+      "predicted_count": 53947,
+      "predicted_fraction": 0.6743459293241165
+    },
+    {
+      "epoch": 3,
+      "target": "DoS",
+      "predicted_count": 7217,
+      "predicted_fraction": 0.09021362767034588
+    },
+    {
+      "epoch": 3,
+      "target": "Reconnaissance",
+      "predicted_count": 1229,
+      "predicted_fraction": 0.01536269203365042
+    },
+    {
+      "epoch": 3,
+      "target": "Web-based",
+      "predicted_count": 1250,
+      "predicted_fraction": 0.015625195314941435
+    },
+    {
+      "epoch": 3,
+      "target": "Brute Force",
+      "predicted_count": 876,
+      "predicted_fraction": 0.010950136876710958
+    },
+    {
+      "epoch": 3,
+      "target": "Spoofing",
+      "predicted_count": 2235,
+      "predicted_fraction": 0.027937849223115287
+    },
+    {
+      "epoch": 3,
+      "target": "Mirai",
+      "predicted_count": 7673,
+      "predicted_fraction": 0.09591369892123651
+    },
+    {
+      "epoch": 4,
+      "target": "BENIGN",
+      "predicted_count": 5107,
+      "predicted_fraction": 0.06383829797872473
+    },
+    {
+      "epoch": 4,
+      "target": "DDoS",
+      "predicted_count": 51651,
+      "predicted_fraction": 0.6456455705696321
+    },
+    {
+      "epoch": 4,
+      "target": "DoS",
+      "predicted_count": 9513,
+      "predicted_fraction": 0.11891398642483031
+    },
+    {
+      "epoch": 4,
+      "target": "Reconnaissance",
+      "predicted_count": 1437,
+      "predicted_fraction": 0.017962724534056677
+    },
+    {
+      "epoch": 4,
+      "target": "Web-based",
+      "predicted_count": 1532,
+      "predicted_fraction": 0.019150239377992224
+    },
+    {
+      "epoch": 4,
+      "target": "Brute Force",
+      "predicted_count": 635,
+      "predicted_fraction": 0.00793759921999025
+    },
+    {
+      "epoch": 4,
+      "target": "Spoofing",
+      "predicted_count": 2466,
+      "predicted_fraction": 0.030825385317316465
+    },
+    {
+      "epoch": 4,
+      "target": "Mirai",
+      "predicted_count": 7658,
+      "predicted_fraction": 0.09572619657745722
+    },
+    {
+      "epoch": 5,
+      "target": "BENIGN",
+      "predicted_count": 5531,
+      "predicted_fraction": 0.06913836422955287
+    },
+    {
+      "epoch": 5,
+      "target": "DDoS",
+      "predicted_count": 53291,
+      "predicted_fraction": 0.6661458268228353
+    },
+    {
+      "epoch": 5,
+      "target": "DoS",
+      "predicted_count": 7860,
+      "predicted_fraction": 0.09825122814035175
+    },
+    {
+      "epoch": 5,
+      "target": "Reconnaissance",
+      "predicted_count": 1059,
+      "predicted_fraction": 0.013237665470818385
+    },
+    {
+      "epoch": 5,
+      "target": "Web-based",
+      "predicted_count": 1086,
+      "predicted_fraction": 0.01357516968962112
+    },
+    {
+      "epoch": 5,
+      "target": "Brute Force",
+      "predicted_count": 1110,
+      "predicted_fraction": 0.013875173439667996
+    },
+    {
+      "epoch": 5,
+      "target": "Spoofing",
+      "predicted_count": 2393,
+      "predicted_fraction": 0.029912873910923888
+    },
+    {
+      "epoch": 5,
+      "target": "Mirai",
+      "predicted_count": 7669,
+      "predicted_fraction": 0.0958636982962287
+    },
+    {
+      "epoch": 6,
+      "target": "BENIGN",
+      "predicted_count": 5603,
+      "predicted_fraction": 0.0700383754796935
+    },
+    {
+      "epoch": 6,
+      "target": "DDoS",
+      "predicted_count": 53776,
+      "predicted_fraction": 0.6722084026050326
+    },
+    {
+      "epoch": 6,
+      "target": "DoS",
+      "predicted_count": 7390,
+      "predicted_fraction": 0.09237615470193378
+    },
+    {
+      "epoch": 6,
+      "target": "Reconnaissance",
+      "predicted_count": 967,
+      "predicted_fraction": 0.012087651095638696
+    },
+    {
+      "epoch": 6,
+      "target": "Web-based",
+      "predicted_count": 1383,
+      "predicted_fraction": 0.017287716096451206
+    },
+    {
+      "epoch": 6,
+      "target": "Brute Force",
+      "predicted_count": 978,
+      "predicted_fraction": 0.01222515281441018
+    },
+    {
+      "epoch": 6,
+      "target": "Spoofing",
+      "predicted_count": 2246,
+      "predicted_fraction": 0.028075350941886772
+    },
+    {
+      "epoch": 6,
+      "target": "Mirai",
+      "predicted_count": 7656,
+      "predicted_fraction": 0.09570119626495331
+    },
+    {
+      "epoch": 7,
+      "target": "BENIGN",
+      "predicted_count": 5799,
+      "predicted_fraction": 0.07248840610507631
+    },
+    {
+      "epoch": 7,
+      "target": "DDoS",
+      "predicted_count": 52290,
+      "predicted_fraction": 0.6536331704146302
+    },
+    {
+      "epoch": 7,
+      "target": "DoS",
+      "predicted_count": 8873,
+      "predicted_fraction": 0.1109138864235803
+    },
+    {
+      "epoch": 7,
+      "target": "Reconnaissance",
+      "predicted_count": 1375,
+      "predicted_fraction": 0.01718771484643558
+    },
+    {
+      "epoch": 7,
+      "target": "Web-based",
+      "predicted_count": 1174,
+      "predicted_fraction": 0.014675183439792997
+    },
+    {
+      "epoch": 7,
+      "target": "Brute Force",
+      "predicted_count": 642,
+      "predicted_fraction": 0.008025100313753922
+    },
+    {
+      "epoch": 7,
+      "target": "Spoofing",
+      "predicted_count": 2188,
+      "predicted_fraction": 0.02735034187927349
+    },
+    {
+      "epoch": 7,
+      "target": "Mirai",
+      "predicted_count": 7658,
+      "predicted_fraction": 0.09572619657745722
+    },
+    {
+      "epoch": 8,
+      "target": "BENIGN",
+      "predicted_count": 5325,
+      "predicted_fraction": 0.06656333204165052
+    },
+    {
+      "epoch": 8,
+      "target": "DDoS",
+      "predicted_count": 53386,
+      "predicted_fraction": 0.6673333416667708
+    },
+    {
+      "epoch": 8,
+      "target": "DoS",
+      "predicted_count": 7800,
+      "predicted_fraction": 0.09750121876523457
+    },
+    {
+      "epoch": 8,
+      "target": "Reconnaissance",
+      "predicted_count": 1277,
+      "predicted_fraction": 0.01596269953374417
+    },
+    {
+      "epoch": 8,
+      "target": "Web-based",
+      "predicted_count": 1057,
+      "predicted_fraction": 0.01321266515831448
+    },
+    {
+      "epoch": 8,
+      "target": "Brute Force",
+      "predicted_count": 1076,
+      "predicted_fraction": 0.013450168127101588
+    },
+    {
+      "epoch": 8,
+      "target": "Spoofing",
+      "predicted_count": 2435,
+      "predicted_fraction": 0.03043788047350592
+    },
+    {
+      "epoch": 8,
+      "target": "Mirai",
+      "predicted_count": 7643,
+      "predicted_fraction": 0.09553869423367792
+    },
+    {
+      "epoch": 9,
+      "target": "BENIGN",
+      "predicted_count": 5509,
+      "predicted_fraction": 0.0688633607920099
+    },
+    {
+      "epoch": 9,
+      "target": "DDoS",
+      "predicted_count": 53318,
+      "predicted_fraction": 0.666483331041638
+    },
+    {
+      "epoch": 9,
+      "target": "DoS",
+      "predicted_count": 7833,
+      "predicted_fraction": 0.09791372392154903
+    },
+    {
+      "epoch": 9,
+      "target": "Reconnaissance",
+      "predicted_count": 1671,
+      "predicted_fraction": 0.020887761097013714
+    },
+    {
+      "epoch": 9,
+      "target": "Web-based",
+      "predicted_count": 1008,
+      "predicted_fraction": 0.012600157501968775
+    },
+    {
+      "epoch": 9,
+      "target": "Brute Force",
+      "predicted_count": 819,
+      "predicted_fraction": 0.01023762797034963
+    },
+    {
+      "epoch": 9,
+      "target": "Spoofing",
+      "predicted_count": 2169,
+      "predicted_fraction": 0.02711283891048638
+    },
+    {
+      "epoch": 9,
+      "target": "Mirai",
+      "predicted_count": 7672,
+      "predicted_fraction": 0.09590119876498457
+    },
+    {
+      "epoch": 10,
+      "target": "BENIGN",
+      "predicted_count": 5114,
+      "predicted_fraction": 0.06392579907248841
+    },
+    {
+      "epoch": 10,
+      "target": "DDoS",
+      "predicted_count": 53247,
+      "predicted_fraction": 0.6655958199477493
+    },
+    {
+      "epoch": 10,
+      "target": "DoS",
+      "predicted_count": 7912,
+      "predicted_fraction": 0.09890123626545332
+    },
+    {
+      "epoch": 10,
+      "target": "Reconnaissance",
+      "predicted_count": 1204,
+      "predicted_fraction": 0.015050188127351592
+    },
+    {
+      "epoch": 10,
+      "target": "Web-based",
+      "predicted_count": 1240,
+      "predicted_fraction": 0.015500193752421905
+    },
+    {
+      "epoch": 10,
+      "target": "Brute Force",
+      "predicted_count": 1342,
+      "predicted_fraction": 0.016775209690121126
+    },
+    {
+      "epoch": 10,
+      "target": "Spoofing",
+      "predicted_count": 2274,
+      "predicted_fraction": 0.028425355316941462
+    },
+    {
+      "epoch": 10,
+      "target": "Mirai",
+      "predicted_count": 7666,
+      "predicted_fraction": 0.09582619782747284
+    },
+    {
+      "epoch": 11,
+      "target": "BENIGN",
+      "predicted_count": 5010,
+      "predicted_fraction": 0.06262578282228527
+    },
+    {
+      "epoch": 11,
+      "target": "DDoS",
+      "predicted_count": 53693,
+      "predicted_fraction": 0.6711708896361205
+    },
+    {
+      "epoch": 11,
+      "target": "DoS",
+      "predicted_count": 7483,
+      "predicted_fraction": 0.09353866923336542
+    },
+    {
+      "epoch": 11,
+      "target": "Reconnaissance",
+      "predicted_count": 1507,
+      "predicted_fraction": 0.018837735471693397
+    },
+    {
+      "epoch": 11,
+      "target": "Web-based",
+      "predicted_count": 1340,
+      "predicted_fraction": 0.01675020937761722
+    },
+    {
+      "epoch": 11,
+      "target": "Brute Force",
+      "predicted_count": 893,
+      "predicted_fraction": 0.011162639532994163
+    },
+    {
+      "epoch": 11,
+      "target": "Spoofing",
+      "predicted_count": 2425,
+      "predicted_fraction": 0.03031287891098639
+    },
+    {
+      "epoch": 11,
+      "target": "Mirai",
+      "predicted_count": 7648,
+      "predicted_fraction": 0.09560119501493769
+    },
+    {
+      "epoch": 12,
+      "target": "BENIGN",
+      "predicted_count": 5440,
+      "predicted_fraction": 0.06800085001062513
+    },
+    {
+      "epoch": 12,
+      "target": "DDoS",
+      "predicted_count": 47744,
+      "predicted_fraction": 0.5968074600932511
+    },
+    {
+      "epoch": 12,
+      "target": "DoS",
+      "predicted_count": 13428,
+      "predicted_fraction": 0.1678520981512269
+    },
+    {
+      "epoch": 12,
+      "target": "Reconnaissance",
+      "predicted_count": 1153,
+      "predicted_fraction": 0.014412680158501981
+    },
+    {
+      "epoch": 12,
+      "target": "Web-based",
+      "predicted_count": 1373,
+      "predicted_fraction": 0.017162714533931676
+    },
+    {
+      "epoch": 12,
+      "target": "Brute Force",
+      "predicted_count": 1130,
+      "predicted_fraction": 0.014125176564707059
+    },
+    {
+      "epoch": 12,
+      "target": "Spoofing",
+      "predicted_count": 2079,
+      "predicted_fraction": 0.0259878248478106
+    },
+    {
+      "epoch": 12,
+      "target": "Mirai",
+      "predicted_count": 7652,
+      "predicted_fraction": 0.0956511956399455
+    },
+    {
+      "epoch": 13,
+      "target": "BENIGN",
+      "predicted_count": 5010,
+      "predicted_fraction": 0.06262578282228527
+    },
+    {
+      "epoch": 13,
+      "target": "DDoS",
+      "predicted_count": 51619,
+      "predicted_fraction": 0.6452455655695696
+    },
+    {
+      "epoch": 13,
+      "target": "DoS",
+      "predicted_count": 9546,
+      "predicted_fraction": 0.11932649158114476
+    },
+    {
+      "epoch": 13,
+      "target": "Reconnaissance",
+      "predicted_count": 1280,
+      "predicted_fraction": 0.01600020000250003
+    },
+    {
+      "epoch": 13,
+      "target": "Web-based",
+      "predicted_count": 1551,
+      "predicted_fraction": 0.019387742346779334
+    },
+    {
+      "epoch": 13,
+      "target": "Brute Force",
+      "predicted_count": 1160,
+      "predicted_fraction": 0.014500181252265654
+    },
+    {
+      "epoch": 13,
+      "target": "Spoofing",
+      "predicted_count": 2174,
+      "predicted_fraction": 0.027175339691746146
+    },
+    {
+      "epoch": 13,
+      "target": "Mirai",
+      "predicted_count": 7659,
+      "predicted_fraction": 0.09573869673370917
+    },
+    {
+      "epoch": 14,
+      "target": "BENIGN",
+      "predicted_count": 5263,
+      "predicted_fraction": 0.06578832235402943
+    },
+    {
+      "epoch": 14,
+      "target": "DDoS",
+      "predicted_count": 53173,
+      "predicted_fraction": 0.6646708083851048
+    },
+    {
+      "epoch": 14,
+      "target": "DoS",
+      "predicted_count": 8004,
+      "predicted_fraction": 0.10005125064063301
+    },
+    {
+      "epoch": 14,
+      "target": "Reconnaissance",
+      "predicted_count": 1324,
+      "predicted_fraction": 0.01655020687758597
+    },
+    {
+      "epoch": 14,
+      "target": "Web-based",
+      "predicted_count": 1509,
+      "predicted_fraction": 0.018862735784197303
+    },
+    {
+      "epoch": 14,
+      "target": "Brute Force",
+      "predicted_count": 1063,
+      "predicted_fraction": 0.013287666095826198
+    },
+    {
+      "epoch": 14,
+      "target": "Spoofing",
+      "predicted_count": 2015,
+      "predicted_fraction": 0.025187814847685595
+    },
+    {
+      "epoch": 14,
+      "target": "Mirai",
+      "predicted_count": 7648,
+      "predicted_fraction": 0.09560119501493769
+    },
+    {
+      "epoch": 15,
+      "target": "BENIGN",
+      "predicted_count": 4519,
+      "predicted_fraction": 0.05648820610257628
+    },
+    {
+      "epoch": 15,
+      "target": "DDoS",
+      "predicted_count": 53289,
+      "predicted_fraction": 0.6661208265103313
+    },
+    {
+      "epoch": 15,
+      "target": "DoS",
+      "predicted_count": 7896,
+      "predicted_fraction": 0.09870123376542207
+    },
+    {
+      "epoch": 15,
+      "target": "Reconnaissance",
+      "predicted_count": 1916,
+      "predicted_fraction": 0.023950299378742233
+    },
+    {
+      "epoch": 15,
+      "target": "Web-based",
+      "predicted_count": 1202,
+      "predicted_fraction": 0.015025187814847685
+    },
+    {
+      "epoch": 15,
+      "target": "Brute Force",
+      "predicted_count": 1223,
+      "predicted_fraction": 0.015287691096138702
+    },
+    {
+      "epoch": 15,
+      "target": "Spoofing",
+      "predicted_count": 2312,
+      "predicted_fraction": 0.028900361254515682
+    },
+    {
+      "epoch": 15,
+      "target": "Mirai",
+      "predicted_count": 7642,
+      "predicted_fraction": 0.09552619407742596
+    }
+  ],
+  "best_epoch": 14,
+  "epochs_run": 15,
+  "fit_seconds": 74.61071168700005,
+  "update_seconds": 30.752645562999533,
+  "update_seconds_per_epoch": 2.0501763708666356,
+  "n_parameters": 7240,
+  "train_accuracy": 0.861964941228432,
+  "train_balanced_accuracy": 0.6652782388009941,
+  "train_macro_precision": 0.7318707500055667,
+  "train_macro_recall": 0.6652782388009941,
+  "train_macro_f1": 0.6838014871723119,
+  "train_mcc": 0.7587962368918142,
+  "val_accuracy": 0.8610607632595407,
+  "val_balanced_accuracy": 0.6632694281895113,
+  "val_macro_precision": 0.7269368949592179,
+  "val_macro_recall": 0.6632694281895113,
+  "val_macro_f1": 0.6815625404812026,
+  "val_mcc": 0.7571883514631926,
+  "spec": {
+    "config": {
+      "lr": 0.001,
+      "optimizer": "adam",
+      "n_layers": 2,
+      "n_neurons": 64,
+      "dropout": 0.0,
+      "activation": "relu"
+    },
+    "arch": "mlp",
+    "seed": 42,
+    "max_epochs": 15,
+    "patience": 3,
+    "diagnostics": false,
+    "timing": false
+  }
+}

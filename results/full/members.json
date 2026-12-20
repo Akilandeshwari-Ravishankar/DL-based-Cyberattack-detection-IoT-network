@@ -1,0 +1,242 @@
+[
+  {
+    "group": "extended",
+    "label": "ADAM 0.0001",
+    "run_id": "6e13a146462d96b1",
+    "seed": 42
+  },
+  {
+    "group": "extended",
+    "label": "ADAM 0.001",
+    "run_id": "9cefd2e63960147e",
+    "seed": 42
+  },
+  {
+    "group": "extended",
+    "label": "SGD 0.001",
+    "run_id": "f9167067dae22961",
+    "seed": 42
+  },
+  {
+    "group": "extended",
+    "label": "SGD 0.01",
+    "run_id": "1045526bfe92915e",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=64, p=0",
+    "run_id": "215ec22d059ae391",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=64, p=0.2",
+    "run_id": "f2a933a5fe7a4b5e",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=64, p=0.5",
+    "run_id": "a2600c49cc746660",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=128, p=0",
+    "run_id": "7e3df700b094f99d",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=128, p=0.2",
+    "run_id": "297b6a814c89b55e",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=128, p=0.5",
+    "run_id": "64de2bb8eee056db",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=512, p=0",
+    "run_id": "a4bbc65a119708fa",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=512, p=0.2",
+    "run_id": "e0878b01e31868be",
+    "seed": 42
+  },
+  {
+    "group": "factorial",
+    "label": "H=512, p=0.5",
+    "run_id": "a49235878bd5bbc3",
+    "seed": 42
+  },
+  {
+    "group": "matched",
+    "label": "L=1, H=472",
+    "run_id": "730fa8272d9f1f2d",
+    "seed": 42
+  },
+  {
+    "group": "matched",
+    "label": "L=2, H=128",
+    "run_id": "297b6a814c89b55e",
+    "seed": 42
+  },
+  {
+    "group": "matched",
+    "label": "L=3, H=95",
+    "run_id": "174544ac2ba91d90",
+    "seed": 42
+  },
+  {
+    "group": "seeds",
+    "label": "relu",
+    "run_id": "297b6a814c89b55e",
+    "seed": 42
+  },
+  {
+    "group": "seeds",
+    "label": "leaky_relu",
+    "run_id": "6bf9fe05a404aac5",
+    "seed": 42
+  },
+  {
+    "group": "seeds",
+    "label": "tanh",
+    "run_id": "b73b3a19ab76fff9",
+    "seed": 42
+  },
+  {
+    "group": "seeds",
+    "label": "relu",
+    "run_id": "4519f7ddbd2f0ea2",
+    "seed": 123
+  },
+  {
+    "group": "seeds",
+    "label": "leaky_relu",
+    "run_id": "5aa1721f1b3507aa",
+    "seed": 123
+  },
+  {
+    "group": "seeds",
+    "label": "tanh",
+    "run_id": "41683291b92b5614",
+    "seed": 123
+  },
+  {
+    "group": "seeds",
+    "label": "relu",
+    "run_id": "d5b80bca1254e9ea",
+    "seed": 2026
+  },
+  {
+    "group": "seeds",
+    "label": "leaky_relu",
+    "run_id": "80942cca1d2d79db",
+    "seed": 2026
+  },
+  {
+    "group": "seeds",
+    "label": "tanh",
+    "run_id": "3ef2eb91086b43f2",
+    "seed": 2026
+  },
+  {
+    "group": "architecture",
+    "label": "MLP",
+    "run_id": "01efdd0a114af954",
+    "seed": 42
+  },
+  {
+    "group": "architecture",
+    "label": "Embedding + pooling",
+    "run_id": "aa08110624a2a40e",
+    "seed": 42
+  },
+  {
+    "group": "architecture",
+    "label": "Attention (1)",
+    "run_id": "ed88d385aab78cb2",
+    "seed": 42
+  },
+  {
+    "group": "architecture",
+    "label": "Attention (2)",
+    "run_id": "a699a5e765b223c5",
+    "seed": 42
+  },
+  {
+    "group": "architecture",
+    "label": "MLP",
+    "run_id": "77521c2cf5268245",
+    "seed": 123
+  },
+  {
+    "group": "architecture",
+    "label": "Embedding + pooling",
+    "run_id": "5e0d90d708e35b14",
+    "seed": 123
+  },
+  {
+    "group": "architecture",
+    "label": "Attention (1)",
+    "run_id": "c6c26567443bcf6d",
+    "seed": 123
+  },
+  {
+    "group": "architecture",
+    "label": "Attention (2)",
+    "run_id": "55295955f93e6414",
+    "seed": 123
+  },
+  {
+    "group": "architecture",
+    "label": "MLP",
+    "run_id": "076dbabaa9121a5d",
+    "seed": 2026
+  },
+  {
+    "group": "architecture",
+    "label": "Embedding + pooling",
+    "run_id": "404ed7a6b78ad579",
+    "seed": 2026
+  },
+  {
+    "group": "architecture",
+    "label": "Attention (1)",
+    "run_id": "e70c8e32680ef9ca",
+    "seed": 2026
+  },
+  {
+    "group": "architecture",
+    "label": "Attention (2)",
+    "run_id": "15a536a6e32d9cd9",
+    "seed": 2026
+  },
+  {
+    "group": "gradients",
+    "label": "relu",
+    "run_id": "6482c798976cfd24",
+    "seed": 42
+  },
+  {
+    "group": "gradients",
+    "label": "leaky_relu",
+    "run_id": "216b02b5387b4a23",
+    "seed": 42
+  },
+  {
+    "group": "gradients",
+    "label": "tanh",
+    "run_id": "1452a1d1ba78ac18",
+    "seed": 42
+  }
+]

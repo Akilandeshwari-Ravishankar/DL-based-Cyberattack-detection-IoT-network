@@ -16,7 +16,6 @@ import torch
 import torch.nn as nn
 from sklearn.metrics import (
     accuracy_score,
-    balanced_accuracy_score,
     confusion_matrix,
     f1_score,
     matthews_corrcoef,
@@ -39,11 +38,11 @@ CLASS_NAMES = [
 
 METRIC_NAMES = [
     "accuracy",
-    "balanced_accuracy",
     "macro_precision",
     "macro_recall",
     "macro_f1",
     "mcc",
+    "false_alarm_rate",
 ]
 
 # Fixed training choices. They are not part of the six hyperparameters.
@@ -200,8 +199,8 @@ class AttentionMLPClassifier(nn.Module):
         debug_shapes: bool = False,
     ) -> None:
         super().__init__()
-        if n_blocks < 1:
-            raise ValueError("n_blocks must be at least 1")
+        if n_blocks < 0:
+            raise ValueError("n_blocks must be non-negative")
         self.debug_shapes = debug_shapes
         self._printed = False
         self.n_blocks = n_blocks
@@ -277,15 +276,42 @@ def per_class_scores(y_true: np.ndarray, y_pred: np.ndarray) -> list[dict]:
     return rows
 
 
-def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
-    """The six required metrics. Macro averages give each class the same weight."""
+def compute_metrics(y_true, y_pred):
+    benign_id = CLASS_NAMES.index("BENIGN")
+    benign_mask = y_true == benign_id
+
+    far = (
+        float(np.mean(y_pred[benign_mask] != benign_id))
+        if benign_mask.any()
+        else float("nan")
+    )
+
     return {
-        "accuracy": float(accuracy_score(y_true, y_pred)),
-        "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
-        "macro_precision": float(precision_score(y_true, y_pred, average="macro", zero_division=0)),
-        "macro_recall": float(recall_score(y_true, y_pred, average="macro", zero_division=0)),
-        "macro_f1": float(f1_score(y_true, y_pred, average="macro", zero_division=0)),
-        "mcc": float(matthews_corrcoef(y_true, y_pred)),
+        "accuracy": float(
+            accuracy_score(y_true, y_pred)
+        ),
+        "macro_precision": float(
+            precision_score(
+                y_true, y_pred,
+                average="macro", zero_division=0
+            )
+        ),
+        "macro_recall": float(
+            recall_score(
+                y_true, y_pred,
+                average="macro", zero_division=0
+            )
+        ),
+        "macro_f1": float(
+            f1_score(
+                y_true, y_pred,
+                average="macro", zero_division=0
+            )
+        ),
+        "mcc": float(
+            matthews_corrcoef(y_true, y_pred)
+        ),
+        "false_alarm_rate": far,
     }
 
 
