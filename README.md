@@ -179,7 +179,7 @@ Adding two self-attention blocks adds only `7,488` parameters (`+1.36%`) while i
 - Multi-seed test evaluation and longer temporal traffic histories.
 
 ---
-
+  
 ## 📚 References
 
 1. E. C. P. Neto et al., *"CICIoT2023: A real-time dataset and benchmark for large-scale attacks in IoT environment,"* Sensors, vol. 23, no. 13, p. 5941, 2023.
