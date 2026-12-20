@@ -219,8 +219,12 @@ resource-constrained devices.
 
 ## 9. References
 
-- Neto et al., "CICIoT2023: A Real-Time Dataset and Benchmark
-  for Large-Scale Attacks in IoT Environment," Sensors, 2023.
-- Gorishniy et al., "Revisiting Deep Learning Models for Tabular
-  Data," NeurIPS, 2021.
-- Vaswani et al., "Attention Is All You Need," NeurIPS, 2017.
+- E. C. P. Neto, S. Dadkhah, R. Ferreira, A. Zohourian, R. Lu, and A. A. Ghorbani, "CICIoT2023: A real-time dataset and benchmark for large-scale attacks in IoT environment," *Sensors*, vol. 23, no. 13, p. 5941, 2023.
+- Y. Gorishniy, I. Rubachev, V. Khrulkov, and A. Babenko, "Revisiting deep learning models for tabular data," in *Advances in Neural Information Processing Systems (NeurIPS)*, vol. 34, pp. 18932–18943, 2021.
+- A. Vaswani et al., "Attention is all you need," in *Advances in Neural Information Processing Systems (NeurIPS)*, vol. 30, 2017.
+- S.-M. Tseng, Y.-Q. Wang, and Y.-C. Wang, "Multi-class intrusion detection based on transformer for IoT networks using CIC-IoT-2023 dataset," *Future Internet*, vol. 16, no. 8, p. 284, 2024.
+- A. Eltaief, "Confirmatory evaluation of compact feature subsets for IoT intrusion detection with data leakage controls on CICIoT2023 and replication on CICIoMT2024," *Discover Internet of Things*, vol. 6, Art. no. 298, 2026. [doi:10.1007/s43926-026-00582-6](https://doi.org/10.1007/s43926-026-00582-6)
+- bencorn, "CIC-IoT-2023," Hugging Face dataset. Available: https://huggingface.co/datasets/bencorn/CIC-IoT-2023
+- D. P. Kingma and J. Ba, "Adam: A method for stochastic optimization," in *Proc. International Conference on Learning Representations (ICLR)*, 2015.
+- N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, and R. Salakhutdinov, "Dropout: A simple way to prevent neural networks from overfitting," *Journal of Machine Learning Research*, vol. 15, pp. 1929–1958, 2014.
+- X. Glorot and Y. Bengio, "Understanding the difficulty of training deep feedforward neural networks," in *Proc. International Conference on Artificial Intelligence and Statistics (AISTATS)*, vol. 9, pp. 249–256, 2010.
