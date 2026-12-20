@@ -1,4 +1,8 @@
-# Deep Learning-Based Cyberattack Detection in IoT Networks
+# Deep Learning-Based Detection of Cyberattacks in IoT Networks Using the CIC-IoT-2023 Dataset
+
+[![Dataset](https://img.shields.io/badge/Dataset-CIC--IoT--2023-blue)](https://huggingface.co/datasets/bencorn/CIC-IoT-2023)
+[![Framework](https://img.shields.io/badge/Task-Multi--class%20Classification-green)]()
+[![Institution](https://img.shields.io/badge/Institution-CentraleSupélec-red)]()
 
 **Authors:** Jana Yassin, Thi Diem Quynh Vu, Akilandeshwari Ravishankar  
 **Institution:** CentraleSupélec – Université Paris-Saclay  
