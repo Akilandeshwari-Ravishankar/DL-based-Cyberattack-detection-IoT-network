@@ -70,6 +70,8 @@ The selected MLP is then compared with models containing one or
 two self-attention blocks. Model selection is performed on the
 validation set before final test evaluation.
 
+![Pipeline overview](Fig_Architecture_MLP_Attention.png)
+
 ### Extended experiments
 
 | Experiment | Objective |
