@@ -120,6 +120,8 @@ Macro F1 and reduces the false alarm rate on the test set. However,
 it introduces additional computational cost. The standard MLP
 remains preferable when inference latency is the main constraint.
 
+Below figure is the architecture of the selected models: (a) MLP, (b) attention-based model with one self-attention block, and (c) attention-based model with two self-attention blocks.
+
 ![Pipeline overview](Fig_2_Models.png)
 
 ## 5. Repository Structure
