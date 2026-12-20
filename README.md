@@ -1,81 +1,226 @@
-# CICIoT2023 — Unified course project
+# Deep Learning-Based Cyberattack Detection in IoT Networks
 
-The two notebooks share a single active `iot_ids.py`: models, training functions, optimizer, six evaluation metrics, and hyperparameter configurations. The supplied dataset contains 399,996 records, 39 numerical features, eight classes, a fixed stratified 60/20/20 split (seed 42), and a scaler fitted on training only. No data re-download is required.
+**Authors:** Jana Yassin, Thi Diem Quynh Vu, Akilandeshwari Ravishankar  
+**Institution:** CentraleSupélec – Université Paris-Saclay  
+**Course:** Deep Learning, 2026–2027
 
-## Run one notebook independently
+## 1. Project Overview
 
-Extract `IoT_Cyberattack_Unified.zip` to a new folder (do not overlay the old folder). For Google Colab, upload the extracted folder or ZIP to MyDrive, select a GPU runtime, and open one of the notebooks at the root.
+This project investigates deep learning methods for detecting
+cyberattacks in IoT networks using the CICIoT2023 dataset.
 
-| Notebook | What it runs | Default outputs |
-|---|---|---|
-| `CICIoT2023_MLP_Colab.ipynb` | Original OFAT study, combined configuration, MLP/attention selection and final test | `results/main_rerun_<timestamp>/` |
-| `Extended_Experiments.ipynb` | Convergence, width/dropout, depth matching, seeds, architecture ablation, timing, gradients | `results/extended_rerun/` |
+The study addresses three main questions:
 
-Run each notebook in a fresh kernel. Set `PROJECT_DIR` in the setup cell if the extracted folder is not the local notebook working directory or `MyDrive/IoT_Cyberattack_Unified`. Each notebook prints the shared module path and its own output directory.
+- How do optimization, model capacity, and regularization affect
+  MLP performance?
+- Can feature-level self-attention improve a well-tuned MLP?
+- Do the performance gains justify the additional computational cost?
 
-- **Original study only:** Run all cells of the first notebook. No extended groups are invoked.
-- **Extended study only:** Run setup and the experiment groups of interest in the second notebook. It uses the frozen selected MLP configuration from the original archived results; it does not depend on running the first notebook.
-- For a pipeline check, set `QUICK_CHECK=True` before setup. Quick results are not scientific results. The notebooks use separate output names/budgets.
-- Original-study outputs are written to a new timestamped folder (or unique `main_...` name); no reuse of existing folders.
-- Extended runs resume only with matching metadata. For changed hardware/software/source, choose a new `RUN_NAME` beginning with `extended_`.
+The project consists of an initial hyperparameter study followed by
+a series of extended experiments designed to better understand the
+observed results.
 
-## Local command line
+## 2. Dataset and Experimental Setup
 
-Install dependencies and launch the notebook in Jupyter or run just the extended CLI:
+The dataset is obtained from the public
+[CICIoT2023 Hugging Face repository](https://huggingface.co/datasets/bencorn/CIC-IoT-2023).
+
+The supplied subset contains:
+
+- 399,996 samples.
+- 39 numerical input features.
+- 8 classes: benign traffic and 7 attack categories.
+- Stratified 60/20/20 training, validation, and test splits.
+- A fixed data-splitting seed of 42.
+
+Standardization is fitted on the training set only and then applied
+to the validation and test sets.
+
+Models are trained using cross-entropy loss. Validation Macro F1 is
+the primary model selection metric due to the imbalanced class
+distribution.
+
+The dataset subset is included in the repository, so no additional
+data download is required.
+
+## 3. Experiments
+
+### Original experiments
+
+The original study investigates six hyperparameters:
+
+- Learning rate
+- Optimizer
+- Number of hidden layers
+- Number of neurons per layer
+- Dropout
+- Activation function
+
+A one-factor-at-a-time (OFAT) approach is used to study their
+individual effects. Additional learning rate–optimizer combinations
+are tested, followed by a combined configuration.
+
+The selected MLP is then compared with models containing one or
+two self-attention blocks. Model selection is performed on the
+validation set before final test evaluation.
+
+### Extended experiments
+
+| Experiment | Objective |
+|---|---|
+| Extended convergence | Study optimizer behaviour over a longer training budget |
+| Width–dropout interaction | Investigate the relationship between model capacity and regularization |
+| Parameter-matched depth | Compare network depth under a similar parameter budget |
+| Multi-seed activation comparison | Assess the stability of activation-function results |
+| Architecture ablation | Isolate the contribution of self-attention |
+| Computational efficiency | Compare training time, inference latency, and throughput |
+| Gradient analysis | Examine gradient propagation across hidden layers |
+
+Activation and architecture comparisons are repeated using three
+random seeds: 42, 123, and 2026, while keeping the data split fixed.
+
+The extended experiments use validation data for performance
+comparisons.
+
+## 4. Main Results
+
+### Final test performance (seed 42)
+
+| Metric | MLP | MLP + 2 Attention Blocks |
+|---|---:|---:|
+| Accuracy | 0.8662 | 0.8684 |
+| Macro Precision | 0.7333 | 0.7577 |
+| Macro Recall | 0.6969 | 0.7009 |
+| Macro F1 | 0.7094 | 0.7178 |
+| MCC | 0.7661 | 0.7701 |
+| False Alarm Rate | 0.2127 | 0.1592 |
+
+### Architecture comparison (three seeds, validation set)
+
+| Model | Macro F1 (mean ± SD) | Inference latency |
+|---|---:|---:|
+| MLP | 0.7111 ± 0.0020 | 0.161 ms |
+| Embedding + pooling | 0.6686 ± 0.0164 | 0.304 ms |
+| MLP + 1 Attention | 0.7152 ± 0.0058 | 0.621 ms |
+| MLP + 2 Attention | 0.7231 ± 0.0059 | 0.939 ms |
+
+Inference latency is reported as the mean of per-run median
+single-sample forward-pass times, measured on a Tesla T4 GPU.
+
+The two-block attention model achieves the highest mean validation
+Macro F1 and reduces the false alarm rate on the test set. However,
+it introduces additional computational cost. The standard MLP
+remains preferable when inference latency is the main constraint.
+
+## 5. Repository Structure
+
+```text
+.
+├── CICIoT2023_MLP_Colab.ipynb
+├── Extended_Experiments.ipynb
+├── iot_ids.py
+├── extended_experiments.py
+├── prepare_subset.py
+├── plot_experiments.py
+├── requirements.txt
+├── DOCUMENTATION.md
+├── VALIDATION.md
+├── data/
+├── original/
+└── results/
+```
+
+Both notebooks share the same model implementations, evaluation
+metrics, and training utilities through `iot_ids.py`.
+
+The extended experiments additionally use an instrumented training
+loop to measure computational performance and gradient statistics.
+
+## 6. Installation and Execution
+
+### Google Colab
+
+1. Download or clone the repository.
+2. Upload the project folder to Google Drive.
+3. Open the desired notebook in Google Colab.
+4. Select a GPU runtime.
+5. Set `PROJECT_DIR` in the setup cell to the project folder.
+6. Run the notebook.
+
+| Notebook | Purpose |
+|---|---|
+| `CICIoT2023_MLP_Colab.ipynb` | Original hyperparameter study and final test evaluation |
+| `Extended_Experiments.ipynb` | Additional experiments and computational analysis |
+
+The two notebooks can be executed independently.
+
+Set `QUICK_CHECK=True` for a reduced-budget pipeline check.
+Quick-check results are not used in the report.
+
+### Local execution
+
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Run the extended experiments:
+
+```bash
 python extended_experiments.py --groups extended factorial matched seeds architecture gradients
-# Optional original OFAT reproduction with extended instrumentation:
-python extended_experiments.py --groups ofat --output results/extended_ofat
-# Quick checks:
-python extended_experiments.py --quick --groups all
-python extended_experiments.py --synthetic --groups all ofat
-# Plot a new extended run:
+```
+
+Regenerate extended figures from a new completed run:
+
+```bash
 python plot_experiments.py --output results/extended_rerun
 ```
 
-## Existing results and FAR
+## 7. Saved Results and Reproducibility
 
-- `original/results/`: preserved original-study CSVs, figures, selected checkpoint, and epoch logs.
-- `results/full/`: preserved complete GPU extended-run evidence, including run checkpoints, per-run JSON, CSVs, figures, and original metadata.
-- `results/archived_figures/`: preserved original Figure 7.
-- `original/historical_source.zip`: provenance only; exact old source matching the GPU metadata and prior original notebook/module snapshots. Neither active notebook imports this archive.
-- New runs use Accuracy, Macro Precision, Macro Recall, Macro F1, MCC and False Alarm Rate (FAR). FAR is the fraction of true benign rows predicted as an attack.
-- Old CSVs and run metadata retain their actual historical Balanced Accuracy field. Do not rename this to FAR. The new `original/results/test_metrics_comparison_far.csv` derives the final-test FAR from saved benign recalls, without training or inference.
-- The previous GPU `results/full/` metadata hashes describe the old pre-FAR source; it is deliberately not a resume directory for the new code. The exact source matching its hashes is included in the historical archive. New training is not required for the existing report.
+The repository includes experimental results, learning curves,
+model checkpoints, timing measurements, and run metadata.
 
-## Experiments
+| Directory | Contents |
+|---|---|
+| `original/results/` | Original hyperparameter and final test results |
+| `results/full/` | Extended GPU experiment results |
+| `results/archived_figures/` | Figures derived from the original experiments |
+| `original/historical_source.zip` | Historical source versions for exact provenance |
 
-| Group | Protocol | Main figure |
-| :---- | :---- | :---- |
-| `extended` | Adam and SGD with two learning rates each, 50 epochs, patience 50, same baseline, seed 42 | `Fig_extended_convergence`, `Fig_majority_collapse` |
-| `factorial` | Width {64,128,512} x dropout {0,0.2,0.5}, nine runs, seed 42 | `Fig_width_dropout_interaction` |
-| `matched` | (L,H)=(1,472),(2,128),(3,95), approximately 22.7k parameters each, seed 42 | `Fig_parameter_matched_depth` |
-| `seeds` | ReLU, Leaky ReLU, tanh, seeds 42/123/2026, fixed split | `Fig_activation_multi_seed` |
-| `architecture` | Original selected MLP head, standard MLP, embedding \+ mean pooling (0 attention), 1 and 2 attention blocks, seeds 42/123/2026; all trained fresh | `Fig_architecture_ablation`, `Fig_model_timing_comparison`, `Fig_inference_latency_percentiles` |
-| `gradients` | Baseline activation comparison, first 5 training batches per epoch, weight-gradient RMS and first/last ratio, seed 42 | `Fig_gradient_propagation` |
-| `ofat` (optional) | Original 16 controlled configurations \+ combined, 15 epochs, patience 3 | New `Fig7_hyperparameter_analysis` from this run |
+New experiments are saved in separate directories to preserve the
+results reported in the study.
 
-Default groups exclude `ofat`: its real original results already exist. For new factorial/matched/seed runs we reuse only identical new configurations in the same results directory; all nine factorial cells are measured under the new environment rather than mixing original and new runs. Default architecture comparison always freezes the original selected head (3 x 512, Adam 0.001, ReLU, dropout 0). It is not automatically retuned even if an optional OFAT rerun produces a different best configuration. The embedding-only control is an affine projection to 32 dimensions before the head (mean pooling of per-feature affine embeddings); it is useful for isolating the incremental effect of attention but has a different inductive bias from the raw MLP. No new claim of significance is made from three seeds. Diagnostics are separate runs and not included in timing comparisons.
+Historical experiment files retain Balanced Accuracy, while the
+current implementation reports False Alarm Rate (FAR) instead.
 
-## Figure 7 already available
+The final test FAR values are derived from the saved benign-class
+recall and are available in
+`original/results/test_metrics_comparison_far.csv`.
 
-`results/archived_figures/Fig7_hyperparameter_analysis.pdf` and `.png` were generated from the supplied original `experiment_results.csv` (17 records, full precision) and 236 original epoch log lines (rounded to four decimal places), extracted from the supplied notebook cells. All 17 restored checkpoints were checked against the CSV within rounding tolerance. The stars identify restored checkpoints. Subplots (c,d) share a y-axis range; (a,b) use their own scales. Use this file in the existing report if keeping the original numerical results. Use the newly generated `results/extended_ofat/figures/Fig7_hyperparameter_analysis.pdf` only if you rerun OFAT and update the corresponding numbers in the text/table. Do not mix original and new numbers silently.
+The checks performed on the unified source package are documented
+in `VALIDATION.md`.
 
-## Timing methodology
+## 8. Limitations
 
-All four architectures are evaluated on the same hardware, data, precision, seed list, batch size and stopping rule. Actual total training times can differ because early stopping selects different epochs; report epochs run and per-epoch update time alongside total fit time.
+- Most hyperparameter configurations are evaluated using one
+  random seed.
+- Row-level stratified splitting does not guarantee independence
+  between samples from the same traffic capture.
+- The sampled class distribution differs from that of the
+  full CICIoT2023 dataset.
+- Inference measurements represent model forward-pass latency,
+  not end-to-end intrusion detection latency.
 
-- `fit_seconds`: synchronized wall-clock time from immediately before the first epoch to restored-checkpoint train/validation evaluation, including all training updates, per-epoch evaluation, prediction metrics and checkpoint copying; excludes model creation, loading data, separate inference benchmark and disk export.  
-- `update_seconds`: total synchronized wall-clock time of the training batches only (loading, transfer, forward, backward, optimizer and loss accounting); `update_seconds_per_epoch` divides by actual epochs run. Training is FP32, no AMP or compilation introduced.  
-- Inference: `model.eval()` \+ `torch.inference_mode()`, inputs already on the device, no scaling, CPU-to-device transfer, argmax, or file I/O. Fixed validation samples (not test); 20 warm-up forwards before each batch size, then 200 repeats for batch 1 and 60 for batch 1024; `perf_counter` and CUDA synchronization around each forward. Record per-call samples, mean, median/p50, p95, and throughput \= batch size / mean latency. This is model-only forward latency, not end-to-end network IDS latency or streaming throughput. The batch-1024 time includes synchronization per batch. Actual batch size is recorded (quick/synthetic may be smaller).  
-- Timing figures use means of per-seed summaries with sample standard deviation error bars. Run architecture group in one uninterrupted session on the same GPU when reporting absolute time. Metadata prevents mixing different device types, software versions, source hashes and data. A resume on another GPU of the same model can still have different contention/clocks; use a fresh output directory for a strict timing comparison. The first training epoch may include lazy initialization, and measurements depend on runtime load. No speed results from the old hardware are mixed into the new figure.
+Future work could investigate capture-level splitting, class-weighted
+loss functions, multi-seed test evaluation, and deployment on
+resource-constrained devices.
 
-## Saved outputs
+## 9. References
 
-A completed extended run directory (e.g. `results/extended_rerun/`) contains `metadata.json`, `members.json`, `runs/*.json`, `runs/*.pt` (restored CPU checkpoint), `summary.csv`, `epoch_history.csv`, `prediction_counts.csv`, `gradient_history.csv`, `inference_timing.csv`, `inference_raw.csv`, aggregate CSVs and vector PDF/PNG figures. Completed JSON files are the completion marker; interrupted runs restart, not individual epochs. Same configuration, seed, budget and instrumentation are reused across groups. Checkpoint files can be large. Keep the Drive folder intact for resuming. `original/results` contains old results, not new experiments. Original test scores were already inspected in the earlier report; new experiments are validation-only and never read test metrics or choose models on them. A fresh capture-disjoint evaluation would be needed to make stronger generalization claims.
-
-## Validation of this repackaging
-
-The supplied source was inspected and the duplicated notebook implementations removed. Historical result files, checkpoints and data are preserved unchanged. The two notebook setup cells locate and verify the same root module. See `VALIDATION.md` for the checks performed on this package. The original full GPU runs were not repeated.
+- Neto et al., "CICIoT2023: A Real-Time Dataset and Benchmark
+  for Large-Scale Attacks in IoT Environment," Sensors, 2023.
+- Gorishniy et al., "Revisiting Deep Learning Models for Tabular
+  Data," NeurIPS, 2021.
+- Vaswani et al., "Attention Is All You Need," NeurIPS, 2017.
