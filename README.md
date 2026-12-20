@@ -8,6 +8,8 @@
 **Institution:** CentraleSupélec – Université Paris-Saclay  
 **Course:** Deep Learning, 2026–2027
 
+[Project Report (PDF)](Report_Deep_Learning_Based_Detection_of_Cyberattacks_in_IoT_Networks_Using_the_CIC_IoT_2023_Dataset.pdf)
+
 ## 1. Project Overview
 
 This project investigates deep learning methods for detecting
