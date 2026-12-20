@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-.venv/
-.vscode/
-.DS_Store
-
-results/main_*/
-results/extended_*/
