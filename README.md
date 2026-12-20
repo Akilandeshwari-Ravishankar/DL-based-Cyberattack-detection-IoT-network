@@ -70,7 +70,7 @@ The selected MLP is then compared with models containing one or
 two self-attention blocks. Model selection is performed on the
 validation set before final test evaluation.
 
-![Pipeline overview](Fig_Architecture_MLP_Attention.png)
+![Pipeline overview](Fig_1_Pipeline.png)
 
 ### Extended experiments
 
@@ -119,6 +119,8 @@ The two-block attention model achieves the highest mean validation
 Macro F1 and reduces the false alarm rate on the test set. However,
 it introduces additional computational cost. The standard MLP
 remains preferable when inference latency is the main constraint.
+
+![Pipeline overview](Fig_2_Models.png)
 
 ## 5. Repository Structure
 
